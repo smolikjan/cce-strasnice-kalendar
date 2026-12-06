@@ -1,0 +1,17 @@
+name: Potvrzení sborového vysílání
+run-name: Bohoslužba 13. 12. 2026 v 09:25 je připravena
+on:
+  push:
+    tags:
+      - bohosluzba-20261213-potvrzena
+
+permissions: {}
+
+jobs:
+  potvrzeni:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Zobrazit výsledek ověřený na ControllerPC
+        run: |
+          echo 'ControllerPC ověřil archiv v playlistu a připravenost veřejného vysílání na 13. prosince v 09:25 SEČ.' >> "$GITHUB_STEP_SUMMARY"
+          echo '[Sborový playlist](https://www.youtube.com/playlist?list=PL4WWyTgClnjz9JQyvqyYLPnrsDmUXV_HD) · [Přenosy sboru](https://www.youtube.com/@sborccestrasnice7468/streams)' >> "$GITHUB_STEP_SUMMARY"
