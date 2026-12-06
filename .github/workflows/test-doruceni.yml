@@ -1,0 +1,13 @@
+name: Test doručení oznámení
+run-name: Test e-mailu pro smolikjan – bez potvrzení vysílání
+on:
+  push:
+    tags:
+      - test-doruceni-20261206
+permissions: {}
+jobs:
+  oznameni:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Potvrdit pouze test doručení
+        run: echo 'Toto je test e-mailového oznámení. Stav vysílání se tím nepotvrzuje.' >> "$GITHUB_STEP_SUMMARY"
