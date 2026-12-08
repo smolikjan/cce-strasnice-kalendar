@@ -1,0 +1,12 @@
+name: Správa sborového vysílání
+run-name: 'Před sobotou 12. 12. ve 20:00 otevřete Vysílání pracovní chat 2 a domluvte obnovení přístupu'
+on:
+  push:
+    tags: [sprava-20261212-pristup]
+permissions: {}
+jobs:
+  upozorneni:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Otevřete Vysílání pracovní chat 2 a domluvte obnovení přístupu před sobotou 20:00 SEČ
+        run: echo 'Před sobotou 12. 12. ve 20:00 SEČ otevřete Vysílání pracovní chat 2 a domluvte obnovení přístupu pro nedělní vysílání.' >> "$GITHUB_STEP_SUMMARY"
