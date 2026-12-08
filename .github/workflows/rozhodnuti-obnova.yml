@@ -1,0 +1,12 @@
+name: Provozní zpráva pro správce
+run-name: Vysílání pracovní chat 2 – rozhodnutí o obnově dat
+on:
+  push:
+    tags: [sprava-20261208-obnova]
+permissions: {}
+jobs:
+  zprava:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Otevřete Vysílání pracovní chat 2 a zvolte postup pro uchování záloh před zveřejněním stránek
+        run: echo 'V chatu je připraven podklad k rozhodnutí o uchování záloh. Při nejbližší návštěvě prosím zvolte postup. Stejnou návštěvu můžete využít pro obnovení přístupu před nedělí.' >> "$GITHUB_STEP_SUMMARY"
