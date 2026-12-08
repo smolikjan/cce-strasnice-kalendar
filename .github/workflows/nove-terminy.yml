@@ -1,0 +1,27 @@
+{
+  "name": "Modlitebna – zapněte nové termíny v Magewellu",
+  "run-name": "9 nových termínů v Magewellu · import ověřen, všechny zapnuté",
+  "on": {
+    "push": {
+      "tags": [
+        "ics-on-70340545e1c9e4f868f6"
+      ]
+    }
+  },
+  "permissions": {},
+  "jobs": {
+    "oznameni": {
+      "name": "25.03.2027 18:55 / 26.03.2027 16:55 / 06.05.2027 17:55 / 13.04.2028 18:55 / 14.04.2028 16:55 / 25.05.2028 17:55 / 29.03.2029 18:55 / 30.03.2029 16:55 / 10.05.2029 17:55 (Praha) · Po synchronizaci otevřete Live → Scheduler a přepněte příslušné události na ON",
+      "runs-on": "ubuntu-latest",
+      "steps": [
+        {
+          "name": "Souhrn termínů",
+          "env": {
+            "REPORT": "V kalendáři přibylo devět termínů. Odečet Magewellu po synchronizaci v 17:58:36 SEČ potvrdil import a všech 14 plánů ON. Další zásah nyní není potřeba.\n\nPo synchronizaci otevřete Live → Scheduler a přepněte příslušné události na ON v případě, že budou po dalším importu vypnuté.\n\n- 25.03.2027 18:55 (Praha) · Zelený čtvrtek\n- 26.03.2027 16:55 (Praha) · Velký pátek\n- 06.05.2027 17:55 (Praha) · Nanebevstoupení Páně\n- 13.04.2028 18:55 (Praha) · Zelený čtvrtek\n- 14.04.2028 16:55 (Praha) · Velký pátek\n- 25.05.2028 17:55 (Praha) · Nanebevstoupení Páně\n- 29.03.2029 18:55 (Praha) · Zelený čtvrtek\n- 30.03.2029 16:55 (Praha) · Velký pátek\n- 10.05.2029 17:55 (Praha) · Nanebevstoupení Páně"
+          },
+          "run": "printf \"%s\\n\" \"$REPORT\" >> \"$GITHUB_STEP_SUMMARY\""
+        }
+      ]
+    }
+  }
+}
